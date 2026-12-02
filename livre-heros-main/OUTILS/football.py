@@ -1,0 +1,221 @@
+"""
+Fonctions annexes pour les combats.
+
+Ces fonctions ne décident JAMAIS de la page suivante : elles retournent
+une information (ici True / False) et c'est la page qui choisit la suite.
+
+Pour les utiliser dans une page :
+    from OUTILS.combat import combat_dragon
+"""
+
+import random
+
+
+def demander_choix(question: str, choix_valides: list) -> str:
+    res: str = input(question)
+    while res not in choix_valides:
+        print("Choix invalide. Réponses possibles :", choix_valides)
+        res = input(question)
+    return res
+
+
+def saisir_nombre(question: str, minimum: int, maximum: int) -> int:
+    res: int = minimum - 1
+    while res < minimum or res > maximum:
+        texte: str = input(question)
+        que_des_chiffres: bool = texte != ""
+        for lettre in texte:             
+            if lettre not in "0123456789":
+                que_des_chiffres = False
+        if que_des_chiffres:
+            res = int(texte)             
+        if res < minimum or res > maximum:
+            print("Entrez un nombre entre", minimum, "et", maximum)
+            res = minimum - 1
+    return res
+
+
+def chance(pourcentage: int) -> bool:
+    res: bool = False
+    if random.randint(1, 100) <= pourcentage:
+        res = True
+    return res
+
+
+def infos_origine(origine: str) -> dict:
+    res: dict = {}
+    origines: dict = {
+        "France": {"selections": ["France"], "coupe": "Euro",
+                   "club_pays": ("US Quartier", "National 3"), "devise": ("euros", 1.0)},
+        "Maroc": {"selections": ["France", "Maroc"], "coupe": "Coupe d'Afrique des nations",
+                  "club_pays": ("Wydad Casablanca", "Botola Pro"), "devise": ("dirhams", 10.8)},
+        "Algérie": {"selections": ["France", "Algérie"], "coupe": "Coupe d'Afrique des nations",
+                    "club_pays": ("MC Alger", "Ligue 1 algérienne"), "devise": ("dinars", 145.0)},
+        "Sénégal": {"selections": ["France", "Sénégal"], "coupe": "Coupe d'Afrique des nations",
+                    "club_pays": ("Casa Sports", "Ligue 1 sénégalaise"), "devise": ("francs CFA", 655.96)},
+        "Portugal": {"selections": ["France", "Portugal"], "coupe": "Euro",
+                     "club_pays": ("Sporting Portugal", "Portugal"), "devise": ("euros", 1.0)},
+        "Brésil": {"selections": ["France", "Brésil"], "coupe": "Copa América",
+                   "club_pays": ("Flamengo", "Brasileirão"), "devise": ("reais", 5.4)},
+    }
+    res = origines[origine]
+    return res
+
+
+def calculer_salaire(gameState: dict) -> int:
+    res: int = 0
+    salaires: dict = {
+        "National 3": 20000, "Ligue 2": 150000, "Ligue 1": 600000,
+        "Ligue 1 sénégalaise": 60000, "Ligue 1 algérienne": 250000, "Botola Pro": 300000,
+        "Brasileirão": 1500000, "Portugal": 800000, "Allemagne": 2000000, "Espagne": 3000000,
+        "Angleterre": 4000000, "Arabie saoudite": 25000000, "MLS": 6000000,
+    }
+    res = salaires[gameState["ligue"]] * gameState["note_générale"] // 70
+    if gameState["agent"] == "star":
+        res = res * 105 // 100        # +20 % négociés, moins 15 % de commission
+    elif gameState["agent"] == "sérieux":
+        res = res * 95 // 100      
+    return res
+
+
+def changer_club(gameState: dict, club: str, ligue: str) -> None:
+    gameState["club"] = club
+    gameState["ligue"] = ligue
+    gameState["historique_clubs"].append(club)
+    gameState["salaire"] = calculer_salaire(gameState)
+    print(">>> Vous jouez maintenant à", club, "(" + ligue + ") - salaire :", gameState["salaire"], "euros par an")
+
+
+def ajouter_action(gameState: dict, nombre: int) -> None:
+    if gameState["poste"] == "gardien":
+        gameState["arrets"] = gameState["arrets"] + nombre
+    else:
+        gameState["buts"] = gameState["buts"] + nombre
+    gameState["actions_saison"] = gameState["actions_saison"] + nombre
+
+
+def modifier_reputation(gameState: dict, ajout: int) -> None:
+    gameState["reputation"] = gameState["reputation"] + ajout
+    if gameState["reputation"] > 100:
+        gameState["reputation"] = 100
+    elif gameState["reputation"] < 0:
+        gameState["reputation"] = 0
+    print("Réputation :", gameState["reputation"], "/ 100")
+
+
+def gagner_argent(gameState: dict, montant: int) -> None:
+    gameState["argent"] = gameState["argent"] + montant
+    print(montant, "euros -> compte en banque :", gameState["argent"], "euros")
+
+
+def ajouter_trophee(gameState: dict, trophee: str) -> None:
+    gameState["trophees"].append(trophee)
+    print("*** NOUVEAU TROPHÉE :", trophee, "***")
+
+
+def afficher_fiche(gameState: dict) -> None:
+    print("+------------------- FICHE JOUEUR -------------------+")
+    print("  Nom      :", gameState["nom"], "- origine :", gameState["origine"])
+    print("  Âge      :", gameState["age"], "ans")
+    print("  Poste    :", gameState["poste"], "-", gameState["stat_poste_nom"], ":", gameState["stat_poste"], "/ 100")
+    print("  Club     :", gameState["club"])
+    print("  Salaire  :", gameState["salaire"], "euros par an, soit", gameState["salaire"] // 12, "par mois")
+    if gameState["poste"] == "gardien":
+        print("  Arrêts   :", gameState["arrets"])
+    else:
+        print("  Buts     :", gameState["buts"])
+    print("  Note     :", gameState["note_générale"], "(min", gameState["note_générale_min"], "- max", str(gameState["note_générale_max"]) + ")")
+    print("  Trophées :", gameState["trophees"])
+    print("+----------------------------------------------------+")
+
+
+def jouer_match(gameState: dict, adversaire: str, force_adversaire: int, bonus: int) -> tuple:
+    buts_equipe: int = bonus
+    buts_adverses: int = 0
+    ecart: int = gameState["note_générale"] - force_adversaire
+    for minute in range(15, 91, 15):
+        if chance(18 + ecart):
+            buts_equipe = buts_equipe + 1
+            print(str(minute) + "e minute : BUT pour", gameState["club"], "!")
+        if chance(18 - ecart):
+            buts_adverses = buts_adverses + 1
+            print(str(minute) + "e minute : but pour", adversaire, "...")
+    actions: int = bonus
+    if gameState["poste"] == "gardien":
+        actions = gameState["stat_poste"] // 20          
+    elif chance(gameState["stat_poste"] // 3):
+        actions = actions + 1
+    ajouter_action(gameState, actions)
+    gameState["matchs_saison"] = gameState["matchs_saison"] + 1
+    print("Score :", gameState["club"], buts_equipe, "-", buts_adverses, adversaire)
+    if gameState["poste"] == "gardien":
+        print("Vos arrêts pendant le match :", actions)
+    else:
+        print("Vos buts pendant le match :", actions)
+    res = (buts_equipe, buts_adverses)
+    return res
+
+
+def enregistrer_saison(gameState: dict) -> None:
+    ligne: list = [gameState["saison"], gameState["age"], gameState["club"],
+                   gameState["matchs_saison"], gameState["actions_saison"], gameState["note_générale"]]
+    gameState["stats_saisons"].append(ligne)
+    gagner_argent(gameState, gameState["salaire"])
+    gameState["saison"] = gameState["saison"] + 1
+    gameState["age"] = gameState["age"] + 1
+    gameState["matchs_saison"] = 0
+    gameState["actions_saison"] = 0
+    gameState["salaire"] = calculer_salaire(gameState)   
+
+
+def saison_rapide(gameState: dict, nb_matchs: int) -> None:
+    taux: dict = {"gardien": 300, "défenseur": 8, "milieu": 20, "attaquant": 45}   
+    actions: int = nb_matchs * taux[gameState["poste"]] * gameState["stat_poste"] // 7000
+    ajouter_action(gameState, actions)
+    gameState["matchs_saison"] = gameState["matchs_saison"] + nb_matchs
+    print("Saison", gameState["saison"], "à", gameState["club"], ":", actions, "but(s) ou arrêt(s) en", nb_matchs, "matchs.")
+    enregistrer_saison(gameState)
+
+
+def afficher_carriere(gameState: dict) -> None:
+    tableau: list = gameState["stats_saisons"]
+    total_matchs: int = 0
+    total_actions: int = 0
+    meilleure: int = 0                  # indice de la meilleure saison
+    print("Saison | Age | Club | Matchs | Buts ou arrêts | Note")
+    for i in range(len(tableau)):
+        print(tableau[i][0], "|", tableau[i][1], "|", tableau[i][2], "|", tableau[i][3], "|", tableau[i][4], "|", tableau[i][5])
+        total_matchs = total_matchs + tableau[i][3]
+        total_actions = total_actions + tableau[i][4]
+        if tableau[i][4] > tableau[meilleure][4]:
+            meilleure = i
+    print("TOTAL :", total_matchs, "matchs,", total_actions, "buts ou arrêts")
+    if len(tableau) > 0:
+        print("Meilleure saison : saison", tableau[meilleure][0], "à", tableau[meilleure][2])
+
+
+def choisir_club(gameState: dict, catalogue: list) -> dict:
+    res: dict = {}
+    offres: list = []
+    for club in catalogue:
+        exigence: int = club["note_min"]
+        if "pays" in club and club["pays"] == gameState["origine"]:
+            exigence = exigence - 4
+        if gameState["agent"] == "star":
+            exigence = exigence - 3       # l'agent star ouvre plus de portes
+        if gameState["note_générale"] >= exigence and club["nom"] != gameState["club"]:
+            offres.append(club)
+    if len(offres) == 0:
+        print("Aucun club ne vous a fait d'offre. Vous restez à", gameState["club"] + ".")
+    else:
+        choix_possibles: list = ["0"]
+        for i in range(len(offres)):
+            print(i + 1, "-", offres[i]["nom"], "(" + offres[i]["ligue"] + ")")
+            choix_possibles.append(str(i + 1))
+        print("0 - Rester à", gameState["club"])
+        choix: str = demander_choix("> ", choix_possibles)
+        if choix != "0":
+            res = offres[int(choix) - 1]
+    return res
+
+
