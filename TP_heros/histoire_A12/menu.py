@@ -18,11 +18,11 @@ def menu() -> dict:
     choix_poste: str = demander_choix("> ", ["1", "2", "3", "4"])
     poste: str = postes[int(choix_poste) - 1]
     stats_postes: dict = {"gardien": "réflexes", "défenseur": "tacle", "milieu": "vision du jeu", "attaquant": "finition"}
-    origines: list = ["France", "Maroc", "Algérie", "Sénégal", "Portugal", "Brésil"]
+    origines: list = ["France", "Maroc", "Algérie", "Sénégal", "Portugal", "Brésil", "Espagne", "Japon", "Italie"]
     print("Vous êtes né en France. Quelles sont vos origines ?")
     for i in range(len(origines)):
         print(i + 1, "-", origines[i])
-    choix_origine: str = demander_choix("> ", ["1", "2", "3", "4", "5", "6"])
+    choix_origine: str = demander_choix("> ", ["1", "2", "3", "4", "5", "6","7","8","9"])
     origine: str = origines[int(choix_origine) - 1]
 
     gameState: dict = {

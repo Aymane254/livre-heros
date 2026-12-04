@@ -10,8 +10,8 @@ def page7(gameState: dict) -> int:
     score: tuple = (0, 0)
 
     ascii_stade()
-    print("Premier match officiel avec", gameState["club"], "contre Sochaux, stade Marcel-Picot.")
-    print("Avant le coup d'envoi, le coach vous demande quel rôle vous voulez tenir :")
+    print("Aujourd'hui c'est votre premier match officiel avec", gameState["club"], "contre Sochaux, stade Marcel-Picot.")
+    print("Avant le coup d'envoi, le coach vous demande quel rôle vous voulez jouer :")
     if gameState["poste"] == "gardien":
         print("1 - Jouer haut, comme un libéro")
         print("2 - Rester prudent sur votre ligne")
@@ -26,11 +26,11 @@ def page7(gameState: dict) -> int:
         print("Vous coupez trois attaques avant qu'elles ne commencent. Le coach applaudit.")
         note_ok = modifier_note(gameState, +2)
     elif choix == "2":
-        print("Pas d'erreur, pas d'éclat. Une prestation sérieuse.")
+        print("Pas d'erreur, pas d'éclat. Une prestation sérieuse !")
         note_ok = modifier_note(gameState, +1)
     elif choix == "3":
         if gameState["poste"] == "gardien":
-            print("À la 60e minute, une de vos relances est interceptée : un attaquant part seul vers vous...")
+            print("À la 60ème minute, une de vos relances est interceptée par l'équipe adverse : un attaquant arrive seul vers vous...")
             if duel_poste(gameState, 64):
                 print("Vous rattrapez votre erreur avec un arrêt réflexe !")
                 note_ok = modifier_note(gameState, +3)
@@ -38,7 +38,7 @@ def page7(gameState: dict) -> int:
                 print("Il vous dribble et marque. Le coach soupire.")
                 note_ok = modifier_note(gameState, -3)
         else:
-            print("À la 60e minute, vous partez seul face au défenseur...")
+            print("À la 60ème minute, vous partez seul face au défenseur...")
             if duel_poste(gameState, 64):
                 print("Vous l'effacez et marquez !")
                 bonus = 1

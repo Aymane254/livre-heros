@@ -9,7 +9,7 @@ def page10(gameState: dict) -> int:
     flocage: str = ""
 
     ascii_maillot()
-    print("L'intendant de", gameState["club"], "vous demande quel numéro floquer sur votre maillot.")
+    print("L'intendant de", gameState["club"], "vous demande quel numéro voulez vous floquer sur votre maillot.")
     gameState["numero"] = saisir_nombre("Numéro (1 à 99) : ", 1, 99)
 
     

@@ -14,10 +14,9 @@ def page8(gameState: dict) -> int:
 
     if gameState["club"] == "Nancy":
         print("Votre prêt à Nancy est terminé : retour à Lyon.")
-        changer_club(gameState, "Lyon", "Ligue 1")
+        changer_club(gameState, "Lyon", "Ligue 1", "\n")
 
-    print()
-    print("C'est l'été. Comment occupez-vous vos vacances ?")
+    print("C'est l'été ! Comment allez vous organiser vos vacances ?")
     print("1 - Repos total au soleil")
     print("2 - Stage de préparation privé (coûte 20000 euros)")
     print("3 - Tournée de soirées et de pubs sponsorisées")
@@ -50,7 +49,7 @@ def page8(gameState: dict) -> int:
         if gameState["origine"] == "France":
             print("Les petits du quartier filment vos gestes : la vidéo fait un million de vues.")
         else:
-            print("Au pays, tout le monde vous reconnaît. La fédération de", gameState["origine"], "vous a repéré...")
+            print("Dans votre pays, tout le monde vous reconnaît. La fédération de", gameState["origine"], "vous a repéré...")
         res = 9
 
     if note_ok == False:

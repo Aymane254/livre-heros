@@ -60,7 +60,7 @@ from typing import Callable
 
 sys.dont_write_bytecode = True   # évite les dossiers __pycache__ chez les étudiants
 
-from ASCII import*
+from ASCII.ascii_gameover import*
 
 PAGES_DE_FIN = (0, -1)
 CAS_NON_PREVU = -2

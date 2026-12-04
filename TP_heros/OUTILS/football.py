@@ -57,6 +57,12 @@ def infos_origine(origine: str) -> dict:
                      "club_pays": ("Sporting Portugal", "Portugal"), "devise": ("euros", 1.0)},
         "Brésil": {"selections": ["France", "Brésil"], "coupe": "Copa América",
                    "club_pays": ("Flamengo", "Brasileirão"), "devise": ("reais", 5.4)},
+        "Espagne": {"selections": ["France", "Espagne"], "coupe": "Euro",
+                    "club_pays": ("Real Betis", "Espagne"), "devise": ("euros", 1.0)},
+        "Japon": {"selections": ["France", "Japon"], "coupe": "Coupe d'Asie",
+                  "club_pays": ("Kashima Antlers", "J1 League"), "devise": ("yens", 160.0)},
+        "Italie": {"selections": ["France", "Italie"], "coupe": "Euro",
+                   "club_pays": ("AS Rome", "Italie"), "devise": ("euros", 1.0)},
     }
     res = origines[origine]
     return res
@@ -69,6 +75,7 @@ def calculer_salaire(gameState: dict) -> int:
         "Ligue 1 sénégalaise": 60000, "Ligue 1 algérienne": 250000, "Botola Pro": 300000,
         "Brasileirão": 1500000, "Portugal": 800000, "Allemagne": 2000000, "Espagne": 3000000,
         "Angleterre": 4000000, "Arabie saoudite": 25000000, "MLS": 6000000,
+         "J1 League": 1000000, "Italie": 2500000,
     }
     res = salaires[gameState["ligue"]] * gameState["note_générale"] // 70
     if gameState["agent"] == "star":

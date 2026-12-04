@@ -7,10 +7,8 @@ def page4(gameState: dict) -> int:
     note_ok: bool = True
 
     changer_club(gameState, "Nancy", "Ligue 2")
-    print("Vous rejoignez le club de Nancy pour cette saison")
-    print()
-    print("Vous avez entraînement demain matin, mais votre bande de potes veut fêter votre arrivée")
-    print()
+    print("Vous rejoignez le club de Nancy pour cette saison\n")
+    print("Vous avez entraînement demain matin, mais votre bande de potes veut fêter votre arrivée\n")
     print(" 1 - on n'a qu'une vie, autant faire la fête  2 - se préparer mentalement pour l'entraînement ")
     preparation: str = demander_choix("Votre choix ? ", ["1", "2"])
 
