@@ -27,7 +27,7 @@ def page8(gameState: dict) -> int:
     choix: str = demander_choix("> ", ["1", "2", "3", "4"])
 
     if choix == "1":
-        print("Vous revenez reposé, rien de plus.")
+        print("Vous revenez seulement reposé, rien de plus.")
         res = 9
     elif choix == "2":
         if gameState["argent"] >= 20000:

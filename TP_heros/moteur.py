@@ -72,7 +72,7 @@ def erreur(message: str) -> None:
     print("\n" + "=" * 60)
     print("ERREUR :", message)
     print("=" * 60)
-    orosys.exit(1)
+    sys.exit(1)
 
 
 def plantage(ou: str) -> None:

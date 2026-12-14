@@ -20,7 +20,7 @@ def page15(gameState: dict) -> int:
 
     if choix == "1":
         if chance(50):
-            print("Rechute ! Vous perdez encore deux mois.")
+            print("Rechute ! votre saison est finie.")
             note_ok = modifier_note(gameState, -4)
         else:
             print("Votre pari est gagnant, vous revenez plus vite que prévu.")

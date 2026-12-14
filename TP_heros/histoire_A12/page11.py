@@ -21,7 +21,7 @@ def page11(gameState: dict) -> int:
         res = 12
     elif choix == "3":
         gameState["agent"] = "aucun"
-        print("Pas de commission, mais personne pour négocier à votre place.")
+        print("Vous ne payez pas de commission, mais personne ne négociera à votre place.")
         res = 12
 
     return res

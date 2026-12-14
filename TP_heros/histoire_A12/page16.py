@@ -13,12 +13,12 @@ def page16(gameState: dict) -> int:
     for i in range(len(selections)):
         print(i + 1, "- L'équipe", selections[i], "espoirs")
         choix_possibles.append(str(i + 1))
-    print("0 - Vous refusez pour vous concentrer sur votre club")
+    print("0 - Vous refusez pour vous concentrer sur votre club ")
     choix_possibles.append("0")
     choix: str = demander_choix("> ", choix_possibles)
 
     if choix == "0":
-        print("Votre club apprécie votre engagement.")
+        print("Votre club apprécie votre engagement mais vous décevez une partie de des supporters de votre sélection.")
         note_ok = modifier_note(gameState, +1)
         res = 17
     else:

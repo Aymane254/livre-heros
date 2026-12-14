@@ -10,7 +10,7 @@ Pour les utiliser dans une page :
 
 import random
 
-
+# repose la question tant que la réponse n'est pas un nombre présent dans la liste des choix possibles.
 def demander_choix(question: str, choix_valides: list) -> str:
     res: str = input(question)
     while res not in choix_valides:
@@ -18,7 +18,7 @@ def demander_choix(question: str, choix_valides: list) -> str:
         res = input(question)
     return res
 
-
+# repose la question tant que la saisie n'est pas un nombre entre un minimum et un maximum, puis le convertit avec int()
 def saisir_nombre(question: str, minimum: int, maximum: int) -> int:
     res: int = minimum - 1
     while res < minimum or res > maximum:
@@ -34,14 +34,14 @@ def saisir_nombre(question: str, minimum: int, maximum: int) -> int:
             res = minimum - 1
     return res
 
-
+# renvoie True avec un certain pourcentage de chances, grâce à un tirage au hasard.
 def chance(pourcentage: int) -> bool:
     res: bool = False
     if random.randint(1, 100) <= pourcentage:
         res = True
     return res
 
-
+# renvoie ce que l'origine choisie par le joueur change dans l'histoire (sélections, compétition, club du pays, monnaie)
 def infos_origine(origine: str) -> dict:
     res: dict = {}
     origines: dict = {
@@ -135,8 +135,7 @@ def afficher_fiche(gameState: dict) -> None:
     print("  Trophées :", gameState["trophees"])
     print("+----------------------------------------------------+")
 
-
-def jouer_match(gameState: dict, adversaire: str, force_adversaire: int, bonus: int) -> tuple:
+def jouer_match(gameState: dict, equipe: str, adversaire: str, force_adversaire: int, bonus: int) -> tuple:
     buts_equipe: int = bonus
     buts_adverses: int = 0
     ecart: int = gameState["note_générale"] - force_adversaire
@@ -152,6 +151,7 @@ def jouer_match(gameState: dict, adversaire: str, force_adversaire: int, bonus: 
         actions = gameState["stat_poste"] // 20          
     elif chance(gameState["stat_poste"] // 3):
         actions = actions + 1
+        buts_equipe = buts_equipe + 1                  
     ajouter_action(gameState, actions)
     gameState["matchs_saison"] = gameState["matchs_saison"] + 1
     print("Score :", gameState["club"], buts_equipe, "-", buts_adverses, adversaire)
@@ -167,6 +167,7 @@ def enregistrer_saison(gameState: dict) -> None:
     ligne: list = [gameState["saison"], gameState["age"], gameState["club"],
                    gameState["matchs_saison"], gameState["actions_saison"], gameState["note_générale"]]
     gameState["stats_saisons"].append(ligne)
+    print("Salaire de la saison", gameState["saison"], ":", gameState["salaire"], "euros")
     gagner_argent(gameState, gameState["salaire"])
     gameState["saison"] = gameState["saison"] + 1
     gameState["age"] = gameState["age"] + 1
@@ -174,14 +175,33 @@ def enregistrer_saison(gameState: dict) -> None:
     gameState["actions_saison"] = 0
     gameState["salaire"] = calculer_salaire(gameState)   
 
-
 def saison_rapide(gameState: dict, nb_matchs: int) -> None:
-    taux: dict = {"gardien": 300, "défenseur": 8, "milieu": 20, "attaquant": 45}   
-    actions: int = nb_matchs * taux[gameState["poste"]] * gameState["stat_poste"] // 7000
+    evenements: list = [
+        ("Saison exceptionnelle, vous êtes élu joueur du mois deux fois", 3, 2),
+        ("Bonne saison, régulière du début à la fin", 1, 0),
+        ("Saison moyenne, avec des hauts et des bas", 0, -2),
+        ("Blessure à la cheville en hiver, deux mois d'absence", -2, -10),
+        ("Conflit avec le nouveau coach, vous perdez votre place", -2, -8),
+        ("Le club joue la Coupe d'Europe : beaucoup de matchs", 1, 6),
+    ]
+    taux: dict = {"gardien": 300, "défenseur": 8, "milieu": 20, "attaquant": 45}   # pour 100 matchs
+    evenement: tuple = random.choice(evenements)
+    matchs: int = nb_matchs + evenement[2]
+    actions: int = matchs * taux[gameState["poste"]] * gameState["stat_poste"] // 7000
+    actions = actions * random.randint(70, 130) // 100
+    print("Saison", gameState["saison"], "à", gameState["club"], ":", evenement[0] + ".")
+    if gameState["poste"] == "gardien":
+        print("   ", actions, "arrêts en", matchs, "matchs.")
+    else:
+        print("   ", actions, "buts en", matchs, "matchs.")
+    nouvelle_note: int = gameState["note_générale"] + evenement[1]
+    if nouvelle_note > gameState["note_générale_min"] and nouvelle_note <= gameState["note_générale_max"]:
+        gameState["note_générale"] = nouvelle_note
+    print("    Note en fin de saison :", gameState["note_générale"])
     ajouter_action(gameState, actions)
-    gameState["matchs_saison"] = gameState["matchs_saison"] + nb_matchs
-    print("Saison", gameState["saison"], "à", gameState["club"], ":", actions, "but(s) ou arrêt(s) en", nb_matchs, "matchs.")
+    gameState["matchs_saison"] = gameState["matchs_saison"] + matchs
     enregistrer_saison(gameState)
+
 
 
 def afficher_carriere(gameState: dict) -> None:

@@ -10,12 +10,12 @@ def page7(gameState: dict) -> int:
     score: tuple = (0, 0)
 
     ascii_stade()
-    print("Aujourd'hui c'est votre premier match officiel avec", gameState["club"], "contre Sochaux, stade Marcel-Picot.")
-    print("Avant le coup d'envoi, le coach vous demande quel rôle vous voulez jouer :")
+    print("Aujourd'hui c'est votre premier match officiel avec", gameState["club"], "contre Sochaux, au stade Marcel-Picot.")
+    print("Avant le coup d'envoi, le coach vous demande à quel poste vous voulez jouer :")
     if gameState["poste"] == "gardien":
-        print("1 - Jouer haut, comme un libéro")
+        print("1 - Jouer haut, presque au milieu de terrain")
         print("2 - Rester prudent sur votre ligne")
-        print("3 - Relancer long et vite pour lancer les contres")
+        print("3 - Relancer long et vite pour pouvoir lancer les contres")
     else:
         print("1 - Presser haut et courir partout")
         print("2 - Jouer simple et propre")

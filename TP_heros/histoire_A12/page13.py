@@ -19,7 +19,7 @@ def page13(gameState: dict) -> int:
 
     if gameState["poste"] == "gardien":
         print("Stade plein, 75e minute, 0-0. L'attaquant marseillais part seul au but.")
-        print("1 - Vous sortez à sa rencontre")
+        print("1 - Vous sortez rapidement")
         print("2 - Vous restez sur votre ligne")
         choix: str = demander_choix("> ", ["1", "2"])
         if choix == "1":
@@ -37,8 +37,8 @@ def page13(gameState: dict) -> int:
             note_ok = modifier_note(gameState, -1)
     else:
         print("Stade plein, ambiance électrique. 75e minute, 0-0, le ballon arrive dans vos pieds à 25 mètres.")
-        print("1 - Frappe directe")
-        print("2 - Passe en profondeur pour l'attaquant")
+        print("1 - tenter la frappe de loin")
+        print("2 - Passe en profondeur pour votre coéquipier")
         print("3 - Vous provoquez le défenseur")
         choix: str = demander_choix("> ", ["1", "2", "3"])
         if choix == "1":
@@ -50,9 +50,9 @@ def page13(gameState: dict) -> int:
                 print("Votre frappe est contrée.")
                 note_ok = modifier_note(gameState, -1)
         elif choix == "2":
-            print("Passe millimétrée, votre attaquant marque !")
-            note_ok = modifier_note(gameState, +2)
-            but_coequipier = 1
+            print("il rate sa finition !")
+            note_ok = modifier_note(gameState, -2)
+            but_coequipier = 0
         elif choix == "3":
             if duel_poste(gameState, 70):
                 print("Vous éliminez le défenseur et marquez !")
@@ -65,12 +65,14 @@ def page13(gameState: dict) -> int:
     score = jouer_match(gameState, "Marseille", 72, bonus)
     if but_coequipier + but_encaisse > 0:
         score = (score[0] + but_coequipier, score[1] + but_encaisse)
-        print("Avec votre action de la 75e minute, le score final est", score[0], "-", score[1])
+        print("grace à vous, le score final est de", score[0], "-", score[1])
     if score[0] > score[1]:
         print("VICTOIRE ! Les journalistes parlent de vous dans tous les journaux.")
         modifier_reputation(gameState, +5)
+    elif score[1] == score[1]:
+        print("match nul. un match qui va etre vite oublié")
     else:
-        print("Défaite. Sur les réseaux sociaux, certains supporters vous accusent.")
+        print("Défaite. twitter se moquent de vous.")
         modifier_reputation(gameState, -3)
     res = 14
 

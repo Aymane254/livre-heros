@@ -16,7 +16,7 @@ def page10(gameState: dict) -> int:
     for lettre in gameState["nom"].upper():
         flocage = flocage + lettre + " "
     print("   ", flocage)
-    print("       ", gameState["numero"])
+    print("   ", gameState["numero"])
 
 
     if gameState["numero"] == 1 and gameState["poste"] == "gardien":
@@ -29,15 +29,11 @@ def page10(gameState: dict) -> int:
         print("Un numéro mythique ! Les supporters vous attendent au tournant.")
         modifier_reputation(gameState, +5)
         if gameState["note_générale"] < 68:
-            print("La pression vous paralyse lors des premiers matchs.")
+            print("vous n'arrivez pas à gêrer la pression et perdez tout vos ballons.")
             note_ok = modifier_note(gameState, -2)
     elif gameState["numero"] > 50:
-        print("Un numéro original. Les journalistes adorent.")
+        print("Un numéro original qui vous démarquent.")
         modifier_reputation(gameState, +2)
-    elif gameState["numero"] % 2 == 0:
-        print("Un numéro pair, classique et sobre.")
-    else:
-        print("Un numéro impair, comme votre caractère.")
     res = 11
 
     if note_ok == False:

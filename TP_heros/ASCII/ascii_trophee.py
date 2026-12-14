@@ -1,3 +1,6 @@
+
+# affiche une coupe quand le joueur gagne un titre.
+
 def ascii_trophee() -> None:
     print(r"""
          ___________

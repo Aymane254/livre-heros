@@ -14,7 +14,7 @@ def page9(gameState: dict) -> int:
     offre: dict = {}
 
     print("=== MERCATO D'ÉTÉ ===")
-    print("Votre téléphone n'arrête pas de sonner. Note actuelle :", gameState["note_générale"])
+    print("vous surveillez votre téléphone en attente de nouvelles offres. Note actuelle :", gameState["note_générale"])
     offre = choisir_club(gameState, catalogue)
 
     if len(offre) == 0:

@@ -9,7 +9,7 @@ def page14(gameState: dict) -> int:
 
     print("Veille de match. Vous sentez une douleur à l'arrière de la cuisse.")
     if gameState["fatigue"]:
-        print("Le préparateur physique vous rappelle que vous avez trop forcé en présaison.")
+        print("Le préparateur physique vous met en garde.")
         risque = 65
     print("1 - Vous jouez quand même, l'équipe a besoin de vous")
     print("2 - Vous prévenez le médecin et restez au repos")
@@ -24,7 +24,7 @@ def page14(gameState: dict) -> int:
             note_ok = modifier_note(gameState, +2)
             res = 16
     elif choix == "2":
-        print("Sage décision. Vous ratez un match mais revenez à 100 %.")
+        print("bon choix. Vous ratez un match mais revenez à 100 %.")
         gameState["fatigue"] = False
         note_ok = modifier_note(gameState, -1)
         res = 16

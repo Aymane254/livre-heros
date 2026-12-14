@@ -7,7 +7,6 @@ def page1(gameState: dict) -> int:
     print("=== BIENVENUE DANS VOTRE CARRIÈRE DE FOOTBALLEUR ! ===")
     print("Vous avez 18 ans et vous rêvez de devenir une légende.")
     print("À chaque page, tapez le numéro de votre choix : vos décisions changent la suite.")
-    print("Votre note générale va de 55 à 100. Si elle tombe à 55, votre carrière s'arrete.")
     print("Votre poste et votre origine changent l'histoire : buts ou arrêts, sélection, fin de carrière.")
     print("votre objectif est d'avoir la meilleure note à la fin de votre carrière\n")
     

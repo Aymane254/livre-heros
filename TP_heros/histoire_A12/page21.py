@@ -10,9 +10,9 @@ def page21(gameState: dict) -> int:
     print("=== SAISON", gameState["saison"], "à", gameState["club"], "===")
     print("Dans le vestiaire, Marco Vellini, la star de l'équipe, vous prend de haut :")
     if gameState["poste"] == "gardien":
-        print("« Quand tu relances, c'est à moi que tu donnes le ballon. Toujours. »")
+        print("« Quand tu fait tes relances, c'est à moi que tu donnes le ballon. Toujours. »")
     else:
-        print("« Ici, les coups francs, c'est moi qui les tire. Toi, tu cours. »")
+        print("« Ici, les coups francs, c'est moi qui les tire. Toi, juste tu cours. »")
     print("1 - Vous lui tenez tête devant tout le monde")
     print("2 - Vous baissez les yeux")
     print("3 - Vous en parlez calmement au coach")

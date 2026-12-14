@@ -8,7 +8,7 @@
             "name": "Python Debugger: Current File with Arguments",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/moteur.py",
+            "program": "${file}",
             "console": "integratedTerminal",
             "args": ["histoire_A12"]
         }

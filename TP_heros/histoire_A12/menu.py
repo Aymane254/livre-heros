@@ -1,13 +1,12 @@
-from ASCII.ascii_ballon import ascii_ballon
+from ASCII.ascii_ballon import*
 from OUTILS.football import demander_choix, afficher_fiche, infos_origine
-
-
+# crée le joueur (nom, poste et sa statistique, origine, âge, salaire, club, buts ou arrêts, notes, trophées) et renvoie le dictionnaire gameState.
 def menu() -> dict:
     """Création du joueur : retourne le dictionnaire gameState."""
     ascii_ballon()
     print("=== CRÉATION DU PERSONNAGE ===")
     nom: str = input("Quel est votre nom ? ")
-    while nom == "":
+    while nom == "" or nom :
         print("Le nom ne peut pas être vide.")
         nom = input("Quel est votre nom ? ")
 
@@ -62,6 +61,6 @@ def menu() -> dict:
     
     print("\nBienvenue,", nom + " ! Votre statistique de poste est :", gameState["stat_poste_nom"])
     print("Sélections qui pourront vous appeler :", infos_origine(origine)["selections"])
-    print("Votre note générale va de", gameState["note_générale_min"], "à", gameState["note_générale_max"], ": si elle descend à", gameState["note_générale_min"], "votre carrière s'arrête.")
+    print("Votre note générale va de", gameState["note_générale_min"], "à", gameState["note_générale_max"], ": si elle descend en dessous de", gameState["note_générale_min"], "votre carrière s'arrête.")
     afficher_fiche(gameState)
     return gameState

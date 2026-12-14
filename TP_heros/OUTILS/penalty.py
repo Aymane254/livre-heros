@@ -3,6 +3,7 @@ from OUTILS.football import demander_choix, chance
 
 
 def position_zone(cage: list, zone: str) -> tuple:
+    
     res: tuple = (0, 0)
     for l in range(len(cage)):
         for c in range(len(cage[0])):
@@ -34,33 +35,34 @@ def action_penalty(gameState: dict, cage: list) -> bool:
     return res
 
 
-def tirs_au_but(gameState: dict, niveau_adversaire: int) -> bool:
+def tirs_au_but(gameState: dict) -> bool:
+    
     res: bool = False
     cage: list = [["1", "2", "3"], ["4", "5", "6"]]
-    score: list = [0, 0]                       # [nous, eux]
-    reussite_adverse: int = 75 + (niveau_adversaire - gameState["note_générale"]) // 2
-    tour: int = 1
-    while tour <= 5 or score[0] == score[1]:
+    score: list = [0, 0]                      
+    tour_rate: int = random.randint(1, 4)     
+
+    
+    for tour in range(1, 5):
         print("--- Tour", tour, "---")
-        joueur_actif: bool = tour == 1 or tour >= 5
-        if joueur_actif and gameState["poste"] != "gardien":
-            if action_penalty(gameState, cage):
-                score[0] = score[0] + 1
-        elif chance(75):
-            score[0] = score[0] + 1
-            print("Votre coéquipier marque.")
+        score[0] = score[0] + 1
+        print("Votre coéquipier marque.")
+        if tour == tour_rate:
+            print("L'adversaire rate !")
         else:
-            print("Votre coéquipier rate !")
-        if joueur_actif and gameState["poste"] == "gardien":
-            if not action_penalty(gameState, cage):
-                score[1] = score[1] + 1
-        elif chance(reussite_adverse):
             score[1] = score[1] + 1
             print("L'adversaire marque.")
-        else:
-            print("L'adversaire rate !")
         print("Score de la séance :", score[0], "-", score[1])
-        tour = tour + 1
-    if score[0] > score[1]:
+
+    
+    print("--- Tour 5 --- 4-3 pour votre équipe. Le stade retient son souffle...")
+    if gameState["poste"] != "gardien":
+        print("C'est vous qui tirez le dernier penalty. Si vous marquez, c'est gagné !")
+    else:
+        print("Votre coéquipier rate le 5e tir ! Si vous arrêtez le dernier penalty adverse, c'est gagné !")
+    if action_penalty(gameState, cage):
         res = True
+        print("C'EST GAGNÉ ! Toute l'équipe court vers vous !")
+    else:
+        print("C'est raté... L'adversaire égalise puis gagne la séance. Vous tombez à genoux.")
     return res

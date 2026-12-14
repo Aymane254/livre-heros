@@ -9,7 +9,7 @@ def page12(gameState: dict) -> int:
     terrain: list = [
         [".", ".", "."],
         [".", ".", "."],
-        [".", ".", "."],
+        [".", ".", ".","."],
         [" ", ".", " "],
     ]
     noms_lignes: list = ["attaque", "milieu", "défense", "but"]
@@ -22,7 +22,7 @@ def page12(gameState: dict) -> int:
     elif gameState["note_générale"] >= 70:
         print("Statut : titulaire")
     else:
-        print("Statut : remplaçant, à vous de faire vos preuves")
+        print("Statut : remplaçant, vous devez faire vos preuves")
     print("Au tableau tactique, le coach vous demande où vous vous voyez :")
     for l in range(len(terrain)):
         print(l + 1, noms_lignes[l], ":", terrain[l][0], terrain[l][1], terrain[l][2])
