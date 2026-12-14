@@ -3,6 +3,7 @@ from ASCII.ascii_ballon_or import ascii_ballon_or
 from OUTILS.combat import modifier_note
 from OUTILS.football import ajouter_trophee
 
+#   s'il a la note, les trophées et la réputation necessaire,le joueur soulève la coupe et gagne le Ballon d'or
 
 def page36(gameState: dict) -> int:
     res: int = -2
@@ -13,7 +14,6 @@ def page36(gameState: dict) -> int:
     ajouter_trophee(gameState, gameState["competition"] + " avec " + gameState["club"])
     note_ok = modifier_note(gameState, +2)
 
-    # le Ballon d'or demande une très grosse note, des trophées et une bonne réputation
     if gameState["note_générale"] >= 86 and len(gameState["trophees"]) >= 3 and gameState["reputation"] >= 60:
         ascii_ballon_or()
         print("Quelques mois plus tard, à Paris : « Le Ballon d'or est attribué à...", gameState["nom"], "! »")

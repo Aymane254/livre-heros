@@ -1,6 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, modifier_reputation
 
+# le joueur choisit son rôle dans l'équipe : buteur, leader ou mentor (dictionnaire de rôles).
 
 def page34(gameState: dict) -> int:
     res: int = -2

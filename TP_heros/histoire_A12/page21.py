@@ -1,7 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, modifier_reputation
 
-
+#  conflit avec la star du vestiaire ; en lui tenant tête, le joueur peut récupérer son numéro ou se le mettre à dos.
 def page21(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True

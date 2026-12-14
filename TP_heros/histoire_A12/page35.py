@@ -1,6 +1,7 @@
 from ASCII.ascii_stade import ascii_stade
 from OUTILS.football import demander_choix, chance, ajouter_action
 
+#  finale de Ligue des champions divisé en trois moment du match il faut trouver la bonne réponse au moins 2 fois sur 3 pour gagner
 
 def page35(gameState: dict) -> int:
     res: int = -2

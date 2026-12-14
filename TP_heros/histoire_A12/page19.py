@@ -1,6 +1,6 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, changer_club, gagner_argent, chance
-
+# le joueur négocie sa prime avec le président, dans une boucle while qui s'arrête à l'accord ou quand la patience du president est épuisée.
 
 def page19(gameState: dict) -> int:
     res: int = -2

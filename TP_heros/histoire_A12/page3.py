@@ -1,6 +1,6 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, ajouter_action
-
+# à Guingamp, le joueur doit marquer un penalty pour gagner sa place (ou l'arrêter s'il est gardien).
 
 def page3(gameState: dict) -> int:
     res: int = -2                    

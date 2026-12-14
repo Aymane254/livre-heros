@@ -33,5 +33,11 @@ puis « j'ai rajouté Espagne Japon et Italie »
 
 16. « y'a t-il d'autres choses de la sorte a modifier dans l'histoire selon toi » puis « fais moi les trucs a modifier dans ce cas » (arrêts du gardien, réponses de la finale, affichage du salaire, numéro de la star, scandale)
 
+17. transforme ce diagramme de l'histoire en photo en un diagramme numerique a mettre dans le dossier
+
+18.verifie si la page 35 a des erreurs 
+
+19. pourquoi le jeu crash la
+
 Pour chaque prompt, l'IA avait aussi accès au règlement du TP, à la grille d'évaluation, aux cours et aux captures de nos pages 1 à 6, du menu et des fonctions annexes.
 

@@ -1,3 +1,5 @@
+#  affiche le maillot au moment de choisir son numéro.
+
 def ascii_maillot() -> None:
     print(r"""
               ||||||

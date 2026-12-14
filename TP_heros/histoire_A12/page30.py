@@ -1,6 +1,7 @@
 from OUTILS.combat import modifier_note, duel_poste
 from OUTILS.football import demander_choix, ajouter_action, ajouter_trophee, modifier_reputation
 
+#  finale de la Coupe du monde : le joueur a la dernière action du match.
 
 def page30(gameState: dict) -> int:
     res: int = -2

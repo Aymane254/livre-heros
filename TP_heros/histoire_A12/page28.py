@@ -2,6 +2,9 @@ from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, changer_club
 
 
+# Dans un grand club, le joueur doit soit gagner sa place face à un international, soit partir en prêt ou changer de poste.
+
+
 def page28(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True

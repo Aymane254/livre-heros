@@ -1,5 +1,6 @@
 from OUTILS.football import demander_choix, modifier_reputation, gagner_argent, chance, changer_club
 
+# le scandale n'arrive qu'à un joueur « fêtard » ; sa réaction décide s'il reste dans son club, sinon un magazine salue son sérieux.
 
 def page33(gameState: dict) -> int:
     res: int = -2

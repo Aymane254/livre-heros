@@ -6,7 +6,7 @@ def menu() -> dict:
     ascii_ballon()
     print("=== CRÉATION DU PERSONNAGE ===")
     nom: str = input("Quel est votre nom ? ")
-    while nom == "" or nom :
+    while nom == "" :
         print("Le nom ne peut pas être vide.")
         nom = input("Quel est votre nom ? ")
 

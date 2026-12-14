@@ -1,10 +1,11 @@
 from ASCII.ascii_blessure import ascii_blessure
 from OUTILS.football import enregistrer_saison, ajouter_trophee, ajouter_action, chance
 
+#   le joueur continue au plus haut niveau, avec un risque de blessure qui augmente avec l'âge et les anciennes blessures.
+
 
 def page39(gameState: dict) -> int:
     res: int = -2
-    # le risque de grosse blessure augmente avec l'âge et les anciennes blessures
     risque: int = 20 + gameState["blessures"] * 15 + (gameState["age"] - 30) * 5
 
     print("Vous continuez à", gameState["club"], "malgré l'âge. Risque de blessure grave :", risque, "%")

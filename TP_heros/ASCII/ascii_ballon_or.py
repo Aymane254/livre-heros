@@ -1,3 +1,5 @@
+# affiche le Ballon d'or lors des récompenses individuelles
+
 def ascii_ballon_or() -> None:
     print(r"""
               *    .   *

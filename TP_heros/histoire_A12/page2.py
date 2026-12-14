@@ -1,6 +1,6 @@
 from OUTILS.football import demander_choix
 
-
+# à Lyon, la concurrence fait baisser la note du joueur et Nancy lui propose un prêt d'une saison.
 def page2(gameState: dict) -> int:
     res: int = -2
 

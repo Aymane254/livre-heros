@@ -2,7 +2,7 @@ from ASCII.ascii_stade import ascii_stade
 from OUTILS.combat import modifier_note, duel_poste
 from OUTILS.football import demander_choix, jouer_match, ajouter_action, modifier_reputation
 
-
+# choc contre Marseille : le joueur fait un choix décisif à la 75e minute.
 def page13(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True
@@ -62,7 +62,7 @@ def page13(gameState: dict) -> int:
                 print("Le défenseur vous prend le ballon proprement.")
                 note_ok = modifier_note(gameState, -2)
 
-    score = jouer_match(gameState, "Marseille", 72, bonus)
+    score = jouer_match(gameState, gameState["club"], "Marseille", 72, bonus)
     if but_coequipier + but_encaisse > 0:
         score = (score[0] + but_coequipier, score[1] + but_encaisse)
         print("grace à vous, le score final est de", score[0], "-", score[1])

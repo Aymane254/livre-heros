@@ -1,7 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, jouer_match, modifier_reputation, infos_origine
 
-
+# le joueur choisit sa sélection espoirs parmi celles permises par son origine, ou refuse.
 def page16(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True
@@ -27,7 +27,10 @@ def page16(gameState: dict) -> int:
             print("Au pays de vos origines, c'est la fête : votre maillot se vend partout !")
             modifier_reputation(gameState, +5)
         print("Premier match avec", gameState["selection"], "espoirs !")
-        score = jouer_match(gameState, "l'Espagne espoirs", 70, 0)
+        adversaire: str = "l'Espagne espoirs"
+        if gameState["selection"] == "Espagne":
+            adversaire = "l'Italie espoirs"
+        score = jouer_match(gameState, gameState["selection"] + " espoirs", adversaire, 70, 0)
         if score[0] >= score[1]:
             print("Bon résultat, le sélectionneur des A vous a vu.")
             note_ok = modifier_note(gameState, +2)

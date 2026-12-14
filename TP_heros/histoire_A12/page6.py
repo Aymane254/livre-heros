@@ -1,7 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, ajouter_action
 
-
+# en match de coupe, le joueur doit réussir l'action décisive de fin de match.
 def page6(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True

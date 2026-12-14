@@ -2,6 +2,9 @@ from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, changer_club, modifier_reputation
 
 
+#  En Arabie saoudite, le joueur gagne beaucoup mais baisse de niveau ; il choisit entre rentrer en Europe ou rester.
+
+
 def page27(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True

@@ -1,5 +1,7 @@
 from OUTILS.football import demander_choix, saison_rapide, gagner_argent, modifier_reputation, chance, infos_origine
 
+#  4 saisons passent d'un coup, puis le joueur choisit comment investir son argent
+
 
 def page32(gameState: dict) -> int:
     res: int = -2

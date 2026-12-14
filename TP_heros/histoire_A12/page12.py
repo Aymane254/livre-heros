@@ -1,7 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, saisir_nombre
 
-
+# présaison : le joueur se place sur le tableau tactique, puis choisit comment s'entrainer.
 def page12(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True
@@ -25,9 +25,13 @@ def page12(gameState: dict) -> int:
         print("Statut : remplaçant, vous devez faire vos preuves")
     print("Au tableau tactique, le coach vous demande où vous vous voyez :")
     for l in range(len(terrain)):
-        print(l + 1, noms_lignes[l], ":", terrain[l][0], terrain[l][1], terrain[l][2])
+        places: str = ""
+        for c in range(len(terrain[l])):
+            places = places + terrain[l][c] + " "
+        print(l + 1, noms_lignes[l], ":", places)
     ligne: int = saisir_nombre("Ligne (1 à 4) : ", 1, 4)
-    colonne: int = saisir_nombre("Colonne (1 gauche, 2 axe, 3 droite) : ", 1, 3)
+    nb_places: int = len(terrain[ligne - 1])          
+    colonne: int = saisir_nombre("Place (1 à " + str(nb_places) + ", de gauche à droite) : ", 1, nb_places)
     position: tuple = (ligne - 1, colonne - 1)
     terrain[position[0]][position[1]] = "X"
 

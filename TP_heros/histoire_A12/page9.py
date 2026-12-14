@@ -1,5 +1,6 @@
 from OUTILS.football import choisir_club, changer_club
 
+# mercato d'été : le joueur choisit parmi les clubs intéressés selon sa note, ou il reste dans son club.
 
 def page9(gameState: dict) -> int:
     res: int = -2

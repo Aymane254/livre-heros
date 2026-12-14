@@ -1,6 +1,7 @@
 from ASCII.ascii_trophee import ascii_trophee
 from OUTILS.football import afficher_carriere, afficher_fiche
 
+#  bilan complet de la carrière, liste des trophées et score de légende.
 
 def page42(gameState: dict) -> int:
     res: int = -2
@@ -22,7 +23,6 @@ def page42(gameState: dict) -> int:
     for trophee in gameState["trophees"]:
         print("  *", trophee)
 
-    # score de légende : un arrêt vaut moins qu'un but, car un gardien en fait beaucoup plus
     score_legende = gameState["buts"] * 2 + gameState["arrets"] // 4
     score_legende = score_legende + len(gameState["trophees"]) * 50 + gameState["reputation"]
     print("SCORE DE LÉGENDE :", score_legende)

@@ -2,6 +2,7 @@ from ASCII.ascii_stade import ascii_stade
 from OUTILS.combat import modifier_note, duel_poste
 from OUTILS.football import demander_choix, jouer_match
 
+# premier match avec Nancy : le joueur choisit son rôle, et peut tenter un duel.
 
 def page7(gameState: dict) -> int:
     res: int = -2
@@ -46,8 +47,8 @@ def page7(gameState: dict) -> int:
             else:
                 print("Vous perdez le ballon et Sochaux part en contre.")
                 note_ok = modifier_note(gameState, -3)
-
-    score = jouer_match(gameState, "Sochaux", 63, bonus)
+    
+    score = jouer_match(gameState, gameState["club"], "Sochaux", 63, bonus)
     if score[0] > score[1]:
         print("Première victoire avec votre nouveau club !")
     else:

@@ -67,7 +67,7 @@ def infos_origine(origine: str) -> dict:
     res = origines[origine]
     return res
 
-
+# calcule le salaire annuel à partir du salaire de base de la ligue, de la note générale et de la commission de l'agent
 def calculer_salaire(gameState: dict) -> int:
     res: int = 0
     salaires: dict = {
@@ -79,12 +79,12 @@ def calculer_salaire(gameState: dict) -> int:
     }
     res = salaires[gameState["ligue"]] * gameState["note_générale"] // 70
     if gameState["agent"] == "star":
-        res = res * 105 // 100        # +20 % négociés, moins 15 % de commission
+        res = res * 105 // 100        
     elif gameState["agent"] == "sérieux":
         res = res * 95 // 100      
     return res
 
-
+# fait signer le joueur dans un nouveau club : met à jour le club, la ligue, l'historique des clubs et le salaire dans la fiche du joueur
 def changer_club(gameState: dict, club: str, ligue: str) -> None:
     gameState["club"] = club
     gameState["ligue"] = ligue
@@ -92,7 +92,7 @@ def changer_club(gameState: dict, club: str, ligue: str) -> None:
     gameState["salaire"] = calculer_salaire(gameState)
     print(">>> Vous jouez maintenant à", club, "(" + ligue + ") - salaire :", gameState["salaire"], "euros par an")
 
-
+# ajoute des buts ou des arrêts pour un gardien au total de la carrière et à celui de la saison.
 def ajouter_action(gameState: dict, nombre: int) -> None:
     if gameState["poste"] == "gardien":
         gameState["arrets"] = gameState["arrets"] + nombre
@@ -100,7 +100,7 @@ def ajouter_action(gameState: dict, nombre: int) -> None:
         gameState["buts"] = gameState["buts"] + nombre
     gameState["actions_saison"] = gameState["actions_saison"] + nombre
 
-
+# ajoute ou retire des points de réputation en gardant la valeur entre 0 et 100.
 def modifier_reputation(gameState: dict, ajout: int) -> None:
     gameState["reputation"] = gameState["reputation"] + ajout
     if gameState["reputation"] > 100:
@@ -109,17 +109,17 @@ def modifier_reputation(gameState: dict, ajout: int) -> None:
         gameState["reputation"] = 0
     print("Réputation :", gameState["reputation"], "/ 100")
 
-
+# ajoute de l'argent ou en retire sur le compte du joueur et affiche le nouveau solde
 def gagner_argent(gameState: dict, montant: int) -> None:
     gameState["argent"] = gameState["argent"] + montant
     print(montant, "euros -> compte en banque :", gameState["argent"], "euros")
 
-
+# ajoute un trophée à la liste des trophées du joueur et l'annonce.
 def ajouter_trophee(gameState: dict, trophee: str) -> None:
     gameState["trophees"].append(trophee)
     print("*** NOUVEAU TROPHÉE :", trophee, "***")
 
-
+#  affiche la fiche du joueur avec toutes les informations créées dans le menu
 def afficher_fiche(gameState: dict) -> None:
     print("+------------------- FICHE JOUEUR -------------------+")
     print("  Nom      :", gameState["nom"], "- origine :", gameState["origine"])
@@ -135,6 +135,7 @@ def afficher_fiche(gameState: dict) -> None:
     print("  Trophées :", gameState["trophees"])
     print("+----------------------------------------------------+")
 
+# simule un match en 6 périodes de 15 minutes, compte les buts ou les arrêts du joueur, et renvoie le score sous forme de tuple.
 def jouer_match(gameState: dict, equipe: str, adversaire: str, force_adversaire: int, bonus: int) -> tuple:
     buts_equipe: int = bonus
     buts_adverses: int = 0
@@ -142,7 +143,7 @@ def jouer_match(gameState: dict, equipe: str, adversaire: str, force_adversaire:
     for minute in range(15, 91, 15):
         if chance(18 + ecart):
             buts_equipe = buts_equipe + 1
-            print(str(minute) + "e minute : BUT pour", gameState["club"], "!")
+            print(str(minute) + "e minute : BUT pour", equipe, "!")
         if chance(18 - ecart):
             buts_adverses = buts_adverses + 1
             print(str(minute) + "e minute : but pour", adversaire, "...")
@@ -154,7 +155,7 @@ def jouer_match(gameState: dict, equipe: str, adversaire: str, force_adversaire:
         buts_equipe = buts_equipe + 1                  
     ajouter_action(gameState, actions)
     gameState["matchs_saison"] = gameState["matchs_saison"] + 1
-    print("Score :", gameState["club"], buts_equipe, "-", buts_adverses, adversaire)
+    print("Score :", equipe, buts_equipe, "-", buts_adverses, adversaire)
     if gameState["poste"] == "gardien":
         print("Vos arrêts pendant le match :", actions)
     else:
@@ -162,7 +163,7 @@ def jouer_match(gameState: dict, equipe: str, adversaire: str, force_adversaire:
     res = (buts_equipe, buts_adverses)
     return res
 
-
+# ajoute la ligne de la saison au tableau des saisons , verse le salaire, vieillit le joueur d'un an et remet les compteurs à zéro.
 def enregistrer_saison(gameState: dict) -> None:
     ligne: list = [gameState["saison"], gameState["age"], gameState["club"],
                    gameState["matchs_saison"], gameState["actions_saison"], gameState["note_générale"]]
@@ -175,6 +176,7 @@ def enregistrer_saison(gameState: dict) -> None:
     gameState["actions_saison"] = 0
     gameState["salaire"] = calculer_salaire(gameState)   
 
+# joue une saison entière d'un coup parmi plusieurs au hasard qui change les matchs, les buts et la note.
 def saison_rapide(gameState: dict, nb_matchs: int) -> None:
     evenements: list = [
         ("Saison exceptionnelle, vous êtes élu joueur du mois deux fois", 3, 2),
@@ -184,7 +186,7 @@ def saison_rapide(gameState: dict, nb_matchs: int) -> None:
         ("Conflit avec le nouveau coach, vous perdez votre place", -2, -8),
         ("Le club joue la Coupe d'Europe : beaucoup de matchs", 1, 6),
     ]
-    taux: dict = {"gardien": 300, "défenseur": 8, "milieu": 20, "attaquant": 45}   # pour 100 matchs
+    taux: dict = {"gardien": 300, "défenseur": 8, "milieu": 20, "attaquant": 45}   
     evenement: tuple = random.choice(evenements)
     matchs: int = nb_matchs + evenement[2]
     actions: int = matchs * taux[gameState["poste"]] * gameState["stat_poste"] // 7000
@@ -202,13 +204,12 @@ def saison_rapide(gameState: dict, nb_matchs: int) -> None:
     gameState["matchs_saison"] = gameState["matchs_saison"] + matchs
     enregistrer_saison(gameState)
 
-
-
+#  affiche le tableau de toutes les saisons, les totaux et la meilleure saison 
 def afficher_carriere(gameState: dict) -> None:
     tableau: list = gameState["stats_saisons"]
     total_matchs: int = 0
     total_actions: int = 0
-    meilleure: int = 0                  # indice de la meilleure saison
+    meilleure: int = 0                  
     print("Saison | Age | Club | Matchs | Buts ou arrêts | Note")
     for i in range(len(tableau)):
         print(tableau[i][0], "|", tableau[i][1], "|", tableau[i][2], "|", tableau[i][3], "|", tableau[i][4], "|", tableau[i][5])
@@ -220,7 +221,7 @@ def afficher_carriere(gameState: dict) -> None:
     if len(tableau) > 0:
         print("Meilleure saison : saison", tableau[meilleure][0], "à", tableau[meilleure][2])
 
-
+# garde les clubs que le joueur peut rejoindre, les affiche et renvoie celui choisi 
 def choisir_club(gameState: dict, catalogue: list) -> dict:
     res: dict = {}
     offres: list = []

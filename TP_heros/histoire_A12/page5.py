@@ -1,6 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix
 
+# resté sur le banc à Lyon, le joueur choisit entre s'entraîner seul et aller se plaindre au coach.
 
 def page5(gameState: dict) -> int:
     res: int = -2

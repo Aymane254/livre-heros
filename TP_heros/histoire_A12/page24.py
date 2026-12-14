@@ -2,6 +2,7 @@ from ASCII.ascii_trophee import ascii_trophee
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, ajouter_trophee, modifier_reputation
 
+# le joueur gagne le trophée et choisit comment le célébrer.
 
 def page24(gameState: dict) -> int:
     res: int = -2

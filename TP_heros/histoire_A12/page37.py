@@ -1,5 +1,7 @@
 from OUTILS.football import demander_choix, enregistrer_saison, saison_rapide, infos_origine, modifier_reputation
 
+# 3 saisons passent, puis le joueur choisit sa fin de carrière.
+
 
 def page37(gameState: dict) -> int:
     res: int = -2

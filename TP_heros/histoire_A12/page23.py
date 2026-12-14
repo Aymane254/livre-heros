@@ -1,6 +1,8 @@
 from OUTILS.combat import modifier_note
 from OUTILS.penalty import tirs_au_but
 
+# finale aux tirs au but : 4-3 après quatre tours, le joueur a une seule tentative au 5e tir.
+
 def page23(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True

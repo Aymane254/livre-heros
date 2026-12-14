@@ -1,4 +1,4 @@
-
+#  affiche un ballon au lancement du jeu (dans le menu).
 
 def ascii_ballon() -> None:
     print(r"""

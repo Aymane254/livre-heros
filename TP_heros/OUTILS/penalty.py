@@ -1,7 +1,7 @@
 import random
 from OUTILS.football import demander_choix, chance
 
-
+# La fonction perme de parcourir la cage (liste de listes) avec deux boucles et renvoie la position (ligne, colonne) de la zone choisie.
 def position_zone(cage: list, zone: str) -> tuple:
     
     res: tuple = (0, 0)
@@ -11,14 +11,14 @@ def position_zone(cage: list, zone: str) -> tuple:
                 res = (l, c)
     return res
 
-
+#  le joueur choisit une zone de la cage : il y tire (joueur de champ) ou il y plonge (gardien) ; renvoie True si l'action est réussit
 def action_penalty(gameState: dict, cage: list) -> bool:
     res: bool = False
     for ligne in cage:
         print("|", ligne[0], "|", ligne[1], "|", ligne[2], "|")
     zone: str = demander_choix("Zone (1 à 6) : ", ["1", "2", "3", "4", "5", "6"])
     choix: tuple = position_zone(cage, zone)
-    hasard: tuple = (random.randint(0, 1), random.randint(0, 2))    # le gardien ou le tireur adverse
+    hasard: tuple = (random.randint(0, 1), random.randint(0, 2))    
     if gameState["poste"] == "gardien":
         if choix == hasard or (choix[1] == hasard[1] and gameState["stat_poste"] >= 80):
             print("ARRÊT !")
@@ -26,7 +26,7 @@ def action_penalty(gameState: dict, cage: list) -> bool:
         else:
             print("Le tireur vous prend à contre-pied. But.")
     elif choix[0] == 0 and not chance(gameState["stat_poste"]):
-        print("Trop haut ! Le ballon passe au-dessus de la barre.")   # viser en haut est risqué
+        print("Trop haut ! Le ballon passe au-dessus de la barre.") 
     elif choix == hasard:
         print("Le gardien a plongé du bon côté : arrêt !")
     else:
@@ -34,7 +34,7 @@ def action_penalty(gameState: dict, cage: list) -> bool:
         res = True
     return res
 
-
+#  joue 4 tours automatiques des tirs au but qui finissent à un score de 4-3, puis le joueur a une seule tentative au 5e tir : réussie = victoire, ratée = défaite.
 def tirs_au_but(gameState: dict) -> bool:
     
     res: bool = False

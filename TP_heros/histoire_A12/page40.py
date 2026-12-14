@@ -1,9 +1,11 @@
 from OUTILS.football import demander_choix, changer_club, infos_origine, saison_rapide, modifier_reputation, ajouter_trophee
 
+#   le joueur finit sa carrière dans le club du pays de ses origines.
+
 
 def page40(gameState: dict) -> int:
     res: int = -2
-    club_pays: tuple = infos_origine(gameState["origine"])["club_pays"]   # (nom, ligue)
+    club_pays: tuple = infos_origine(gameState["origine"])["club_pays"]   
 
     changer_club(gameState, club_pays[0], club_pays[1])
     if gameState["origine"] == "France":

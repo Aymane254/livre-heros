@@ -1,6 +1,6 @@
 from OUTILS.football import choisir_club
 
-
+# deuxième mercato : de grands clubs européens font des offres selon la note.
 def page18(gameState: dict) -> int:
     res: int = -2
     catalogue: list = [

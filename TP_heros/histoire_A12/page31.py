@@ -1,5 +1,7 @@
 from OUTILS.football import enregistrer_saison, afficher_carriere
 
+#  fin de la saison 4 : bilan de la saison.
+
 
 def page31(gameState: dict) -> int:
     res: int = -2

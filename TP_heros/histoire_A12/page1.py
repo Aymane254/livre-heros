@@ -1,6 +1,6 @@
 from OUTILS.football import changer_club
 
-
+# le joueur choisit le club où il commence sa carrière professionnelle.
 def page1(gameState: dict) -> int:
     res: int = -2
 

@@ -1,7 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, enregistrer_saison, afficher_carriere, afficher_fiche, gagner_argent, modifier_reputation, changer_club
 
-
+# fin de la saison 1 : bilan, salaire, retour de prêt, puis choix des vacances
 def page8(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True
@@ -14,7 +14,7 @@ def page8(gameState: dict) -> int:
 
     if gameState["club"] == "Nancy":
         print("Votre prêt à Nancy est terminé : retour à Lyon.")
-        changer_club(gameState, "Lyon", "Ligue 1", "\n")
+        changer_club(gameState, "Lyon", "Ligue 1")
 
     print("C'est l'été ! Comment allez vous organiser vos vacances ?")
     print("1 - Repos total au soleil")

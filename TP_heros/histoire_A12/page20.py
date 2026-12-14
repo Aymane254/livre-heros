@@ -1,11 +1,11 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import modifier_reputation
 
-
+#  à sa présentation, le joueur doit trouver le mot « Ballon d'or » en 3 essais pour gagner en réputation, avec un indice à chaque erreur.
 def page20(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True
-    attendu: str = "ballondor"         # la réponse, sans espace ni apostrophe
+    attendu: str = "ballondor"         
     indice: str = ""
     essais: int = 3
     trouve: bool = False
@@ -14,10 +14,8 @@ def page20(gameState: dict) -> int:
     print("Un journaliste vous lance un défi : « Quel trophée individuel rêvez-vous de gagner ici ? »")
     print("Vous avez 3 essais pour donner le nom exact du trophée.")
 
-    # la boucle s'arrête quand le mot est trouvé ou quand il n'y a plus d'essais
     while essais > 0 and not trouve:
         reponse: str = input("Votre réponse : ").lower().strip()
-        # on retire les espaces et les apostrophes, lettre par lettre : "Ballon d'Or" devient "ballondor"
         mot: str = ""
         for lettre in reponse:
             if lettre != " " and lettre != "'":
@@ -26,7 +24,6 @@ def page20(gameState: dict) -> int:
             trouve = True
         else:
             essais = essais - 1
-            # à chaque erreur, on dévoile une lettre de plus : 1 lettre, puis 2, puis 3
             indice = ""
             for i in range(len(attendu)):
                 if i < 3 - essais:

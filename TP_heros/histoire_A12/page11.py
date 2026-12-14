@@ -1,6 +1,6 @@
 from OUTILS.football import demander_choix, modifier_reputation
 
-
+# le joueur choisit son agent, qui change son salaire et les clubs qui s'intéressent à lui.
 def page11(gameState: dict) -> int:
     res: int = -2
 

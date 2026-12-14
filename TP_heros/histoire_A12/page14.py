@@ -1,7 +1,7 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, chance
 
-
+# une douleur à la cuisse oblige le joueur à choisir entre jouer quand même ou se reposer.
 def page14(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True

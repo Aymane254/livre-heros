@@ -1,3 +1,5 @@
+#  affiche "l'infirmerie" quand le joueur se blesse.
+
 def ascii_blessure() -> None:
     print(r"""
           .-------.

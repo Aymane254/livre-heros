@@ -1,5 +1,6 @@
 from OUTILS.combat import modifier_note
 from OUTILS.football import changer_club, demander_choix
+#  prêté à Nancy, le joueur choisit entre faire la fête et se préparer pour l'entraînement.
 
 
 def page4(gameState: dict) -> int:

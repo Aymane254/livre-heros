@@ -1,5 +1,7 @@
 from OUTILS.football import demander_choix, gagner_argent, modifier_reputation
 
+# le joueur choisit sa reconversion ; certains choix dépendent de son argent ou de sa sélection.
+
 
 def page41(gameState: dict) -> int:
     res: int = -2
@@ -9,12 +11,10 @@ def page41(gameState: dict) -> int:
     print("Que faites-vous maintenant ?")
     print("1 - Entraîneur : vous passez vos diplômes")
     print("2 - Consultant à la télévision")
-    # devenir président demande beaucoup d'argent
     if gameState["argent"] >= 10000000:
         print("3 - Président de club : vous rachetez", gameState["historique_clubs"][0])
         choix_possibles.append("3")
     print("4 - Homme d'affaires : vous lancez votre marque")
-    # seul un ancien international peut devenir sélectionneur
     if gameState["selection"] != "":
         print("5 - Sélectionneur de l'équipe nationale :", gameState["selection"])
         choix_possibles.append("5")

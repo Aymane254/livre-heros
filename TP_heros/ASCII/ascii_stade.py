@@ -1,3 +1,6 @@
+
+#  affiche le stade vu du dessus avant les gros matchs.
+
 def ascii_stade() -> None:
     print(r"""
      _______________________________________________

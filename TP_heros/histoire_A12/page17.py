@@ -1,6 +1,6 @@
 from ASCII.ascii_trophee import ascii_trophee
 from OUTILS.football import enregistrer_saison, afficher_carriere, ajouter_trophee
-
+#  fin de la saison 2 : bilan de la saison, et titre de champion si la note est haute.
 
 def page17(gameState: dict) -> int:
     res: int = -2

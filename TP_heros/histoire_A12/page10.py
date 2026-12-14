@@ -2,7 +2,7 @@ from ASCII.ascii_maillot import ascii_maillot
 from OUTILS.combat import modifier_note
 from OUTILS.football import saisir_nombre, modifier_reputation
 
-
+# le joueur choisit son numéro de maillot ; le numéro choisi a un effet sur la pression et les supporters.
 def page10(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True

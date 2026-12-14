@@ -2,6 +2,8 @@ from ASCII.ascii_stade import ascii_stade
 from ASCII.ascii_trophee import ascii_trophee
 from OUTILS.football import demander_choix, jouer_match, infos_origine, ajouter_trophee
 
+# le sélectionneur l'appelle (condition avec and / or / not), le joueur dispute la compétition de son continent.
+
 
 def page29(gameState: dict) -> int:
     res: int = -2
@@ -36,7 +38,7 @@ def page29(gameState: dict) -> int:
     else:
         ascii_stade()
         print("Vous êtes dans la liste de", gameState["selection"], "pour la", coupe + " ! Finale contre", finalistes[coupe] + ".")
-        score = jouer_match(gameState, finalistes[coupe], 76, 0)
+        score = jouer_match(gameState, gameState["selection"], finalistes[coupe], 76, 0)
         if score[0] > score[1]:
             ascii_trophee()
             ajouter_trophee(gameState, coupe + " avec " + gameState["selection"])

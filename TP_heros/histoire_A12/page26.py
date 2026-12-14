@@ -1,5 +1,7 @@
 from OUTILS.football import demander_choix, changer_club
 
+# grand tournant : l'Arabie saoudite, un grand club (selon la note) ou rester et devenir capitaine.
+
 
 def page26(gameState: dict) -> int:
     res: int = -2

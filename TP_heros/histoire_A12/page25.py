@@ -1,6 +1,8 @@
 from ASCII.ascii_ballon_or import ascii_ballon_or
 from OUTILS.football import enregistrer_saison, afficher_carriere, ajouter_trophee
 
+# fin de la saison 3 : bilan, et prix du meilleur jeune joueur du monde si la note et l'âge le permettent.
+
 
 def page25(gameState: dict) -> int:
     res: int = -2

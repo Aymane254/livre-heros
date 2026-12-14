@@ -2,7 +2,7 @@ from ASCII.ascii_stade import ascii_stade
 from OUTILS.combat import modifier_note, duel_poste
 from OUTILS.football import demander_choix, jouer_match
 
-
+#  demi-finale de coupe : le joueur peut faire l'action décisive, puis le match est simulé.
 def page22(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True
@@ -49,7 +49,7 @@ def page22(gameState: dict) -> int:
         print("Vous avez hésité : l'occasion est perdue.")
         note_ok = modifier_note(gameState, -1)
 
-    score = jouer_match(gameState, adversaire, 78, bonus)
+    score = jouer_match(gameState, gameState["club"], adversaire, 78, bonus)
     if score[0] >= score[1]:
         print("Vous êtes qualifiés pour la finale !")
         res = 23

@@ -2,7 +2,7 @@ from ASCII.ascii_blessure import ascii_blessure
 from OUTILS.combat import modifier_note
 from OUTILS.football import demander_choix, gagner_argent, chance
 
-
+# blessé gravement, le joueur choisit comment gérer sa rééducation.
 def page15(gameState: dict) -> int:
     res: int = -2
     note_ok: bool = True
