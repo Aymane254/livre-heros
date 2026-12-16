@@ -1,0 +1,54 @@
+﻿# Prompts utilisés avec l'IA (Claude)
+
+Ce fichier recopie mot pour mot les demandes faites à l'IA. Chaque fonction générée ou modifiée par l'IA indique en commentaire le ou les numéros de prompt utilisés et ce que fait la fonction.
+
+1. « lis le règlement du projet et les cours qu'on a que je t'ai envoyé ainsi que les pages qu'on a commencé pour faire une histoire d'une carrière de foot avec des choix de transferts des choix de matchs, des choix de carrière etc et la grille de notation »
+
+2. « on a rajouté comme info dans le menu : le nom que le joueur choisi, l'age 18, le salaire, le poste parmi une liste, le club, le nombre de buts ou de arrets si gardien, la note generale, la note min de 55 et max de 100, les trophées, l'origine que le joueur choisis et leur impact dans l'histoire »
+
+3. « fais des ascii en rapport avec la carriere »
+
+4. « corrige la page 20 avec le mot ballon d'or »
+
+5. « Pour rajouter des choix dans les origines comment faire » puis « j'ai rajouté Espagne Japon et Italie »
+
+6. « comment faire pour qu'un choix soit tirés au hasard »
+
+7. « La page 5 n'a pas un problème car elle s'arrête pour une note de 57 ? »
+
+8. « Déjà pourquoi le jeu s'arrête à 57 de note »
+
+9. « on a rajoute des fonctions annexes regarde les et corrige si il ya des incoherences »
+
+10. « Vérifie que le dernier projet que je t’ai envoyé est en accord avec ça » (avec les dernières consignes : imports, isdigit(), commentaires IA)
+
+11. « pourquoi ca met paris fc contre espagne » (le match de sélection affichait le nom du club au lieu de celui de la sélection)
+
+12. « jai marque mays ya 0 0 » (le but du joueur n'était pas ajouté au score de l'équipe)
+
+13. « refais le systeme de penalty pour que le joueur tire le dernier penalty alors qu'il ya 4 3 pour son equipe dans la seance »
+
+14. « refais mais fais en sorte qu'il ne tire qu'une fois le 5eme penalty et que s'il marque il gagne et s'il rate il perd »
+
+15. « fais en sorte que les saisons ne se ressemblent pas » (les saisons jouées d'un coup donnaient toujours le même résultat)
+
+16. « y'a t-il d'autres choses de la sorte a modifier dans l'histoire selon toi » puis « fais moi les trucs a modifier dans ce cas » (arrêts du gardien, réponses de la finale, affichage du salaire, numéro de la star, scandale)
+
+17. « transforme ce diagramme de l'histoire en photo en un diagramme numerique a mettre dans le dossier »
+
+18. « verifie si la page 35 a des erreurs »
+
+19. « pourquoi le jeu crash ici »
+
+20. « refais le graphe de manière explicite » (graphe des pages avec les choix écrits sur les flèches et les pages regroupées par saison)
+
+21. Capture d'une erreur « jouer_match() missing 1 required positional argument: 'bonus' » puis « dis moi la ligne de chaque page » et « adversaires n'est pas definie a la page 16 » 
+
+22. « comment faire en sorte qu'il y ait 4 points pour la ligne defense » puis « pour le truc des points dis moi les lignes a modifie » Captures d'écran d'erreurs envoyées à l'IA pour comprendre d'où elles venaient : le nom refusé en boucle dans le menu, le « \n » en trop dans la page 8, le nom du club affiché pendant un match de sélection, l'erreur « res » dans la fonction duel de combat.py, le « match nul » affiché après une défaite en page 13, la qualification sur un 0-0 en page 22. 
+
+23. « quand j'essaye de lancer le jeu ca marche pas » et captures du terminal (aide pour lancer le jeu depuis le bon dossier).
+
+24. « comment faire pour que le nom du joeueur peut pas etre un chiffre » puis « oui » (le nom est refusé s'il est vide ou s'il contient un chiffre, dans menu.py)
+
+Pour chaque prompt, l'IA avait aussi accès au règlement du TP, à la grille d'évaluation, aux cours et aux captures de nos pages 1 à 6, du menu et des fonctions annexes.
+
