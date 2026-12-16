@@ -37,7 +37,14 @@ puis « j'ai rajouté Espagne Japon et Italie »
 
 18.verifie si la page 35 a des erreurs 
 
-19. pourquoi le jeu crash la
+19. pourquoi le jeu crash ici
+
+20.« refais le graphe de manière explicite » (graphe des pages avec les choix écrits sur les flèches et les pages regroupées par saison)
+
+21. Capture d'une erreur « jouer_match() missing 1 required positional argument: 'bonus' » puis « dis moi la ligne de chaque page » et « adversaires n'est pas definie a la page 16 » 
+
+22. « comment faire en sorte qu'il y ait 4 points pour la ligne defense » puis « pour le truc des points dis moi les lignes a modifie » 
+Captures d'écran d'erreurs envoyées à l'IA pour comprendre d'où elles venaient : le nom refusé en boucle dans le menu, le « \n » en trop dans la page 8, le nom du club affiché pendant un match de sélection, l'erreur « res » dans la fonction duel de combat.py, le « match nul » affiché après une défaite en page 13, la qualification sur un 0-0 en page 22. 
 
 Pour chaque prompt, l'IA avait aussi accès au règlement du TP, à la grille d'évaluation, aux cours et aux captures de nos pages 1 à 6, du menu et des fonctions annexes.
 

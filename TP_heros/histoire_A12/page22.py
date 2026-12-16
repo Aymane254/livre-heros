@@ -48,10 +48,12 @@ def page22(gameState: dict) -> int:
     elif choix == "2":
         print("Vous avez hésité : l'occasion est perdue.")
         note_ok = modifier_note(gameState, -1)
-
-    score = jouer_match(gameState, gameState["club"], adversaire, 78, bonus)
+    score = jouer_match(gameState, gameState["club"], adversaire, 78, bonus)    
     if score[0] >= score[1]:
-        print("Vous êtes qualifiés pour la finale !")
+        if score[0] == score[1]:
+            print("Match nul, mais vous aviez gagné 1-0 à l'aller : vous êtes qualifiés pour la finale !")
+        else:
+            print("Vous êtes qualifiés pour la finale !")
         res = 23
     else:
         print("Éliminés. Le vestiaire est silencieux, la saison se termine.")

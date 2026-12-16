@@ -11,8 +11,6 @@ def modifier_note(gameState: dict, ajout_note: int) -> bool:
     else:
         res = False
         gameState["note_générale"] = gameState["note_générale"] + ajout_note
-        print("votre note est de", gameState["note_générale"])
-        print("Votre niveau est tombé trop bas, plus aucun club ne veut de vous...")
     return res
 
 

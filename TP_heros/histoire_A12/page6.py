@@ -19,11 +19,11 @@ def page6(gameState: dict) -> int:
             ajouter_action(gameState, 1)
             res = 8
         elif occasion == "2":
-            print("La tête adverse vous surprend : égalisation.")
+            print("La tête adverse vous surprend : égalisation.\n Note :", gameState["note_générale"])
             note_ok = modifier_note(gameState, -3)    
             res = 8
         elif occasion == "3":
-            print("Votre défenseur dégage en touche, votre autoritée est saluée. Note :", gameState["note_générale"])
+            print("Votre défenseur dégage en touche, votre autoritée est saluée.\n Note :", gameState["note_générale"])
             note_ok = modifier_note(gameState, +2)
             res = 8
     else:

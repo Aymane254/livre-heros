@@ -65,11 +65,11 @@ def page13(gameState: dict) -> int:
     score = jouer_match(gameState, gameState["club"], "Marseille", 72, bonus)
     if but_coequipier + but_encaisse > 0:
         score = (score[0] + but_coequipier, score[1] + but_encaisse)
-        print("grace à vous, le score final est de", score[0], "-", score[1])
+        print("le score final est de", score[0], "-", score[1])
     if score[0] > score[1]:
         print("VICTOIRE ! Les journalistes parlent de vous dans tous les journaux.")
         modifier_reputation(gameState, +5)
-    elif score[1] == score[1]:
+    elif score[0] == score[1]:
         print("match nul. un match qui va etre vite oublié")
     else:
         print("Défaite. twitter se moquent de vous.")

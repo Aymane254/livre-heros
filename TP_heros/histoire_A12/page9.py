@@ -6,7 +6,7 @@ def page9(gameState: dict) -> int:
     res: int = -2
    
     catalogue: list = [
-        {"nom": "Paris FC", "ligue": "Ligue 2", "note_min": 58},
+        {"nom": "nantes", "ligue": "Ligue 2", "note_min": 58},
         {"nom": "Brest", "ligue": "Ligue 1", "note_min": 63},
         {"nom": "Lens", "ligue": "Ligue 1", "note_min": 66},
         {"nom": "Lille", "ligue": "Ligue 1", "note_min": 68},

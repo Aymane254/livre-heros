@@ -204,22 +204,17 @@ def saison_rapide(gameState: dict, nb_matchs: int) -> None:
     gameState["matchs_saison"] = gameState["matchs_saison"] + matchs
     enregistrer_saison(gameState)
 
-#  affiche le tableau de toutes les saisons, les totaux et la meilleure saison 
+#  affiche le tableau de toutes les saisons 
 def afficher_carriere(gameState: dict) -> None:
     tableau: list = gameState["stats_saisons"]
     total_matchs: int = 0
-    total_actions: int = 0
-    meilleure: int = 0                  
+    total_actions: int = 0                 
     print("Saison | Age | Club | Matchs | Buts ou arrêts | Note")
     for i in range(len(tableau)):
         print(tableau[i][0], "|", tableau[i][1], "|", tableau[i][2], "|", tableau[i][3], "|", tableau[i][4], "|", tableau[i][5])
         total_matchs = total_matchs + tableau[i][3]
         total_actions = total_actions + tableau[i][4]
-        if tableau[i][4] > tableau[meilleure][4]:
-            meilleure = i
     print("TOTAL :", total_matchs, "matchs,", total_actions, "buts ou arrêts")
-    if len(tableau) > 0:
-        print("Meilleure saison : saison", tableau[meilleure][0], "à", tableau[meilleure][2])
 
 # garde les clubs que le joueur peut rejoindre, les affiche et renvoie celui choisi 
 def choisir_club(gameState: dict, catalogue: list) -> dict:
@@ -234,7 +229,7 @@ def choisir_club(gameState: dict, catalogue: list) -> dict:
         if gameState["note_générale"] >= exigence and club["nom"] != gameState["club"]:
             offres.append(club)
     if len(offres) == 0:
-        print("Aucun club ne vous a fait d'offre. Vous restez à", gameState["club"] + ".")
+        print("Aucun club ne vous a fait d'offre.")
     else:
         choix_possibles: list = ["0"]
         for i in range(len(offres)):

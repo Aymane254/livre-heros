@@ -54,7 +54,7 @@ def page7(gameState: dict) -> int:
     else:
         print("Pas de victoire ce soir, mais la saison est longue.")
     res = 8
-
+    print("Note :", gameState["note_générale"])
     if note_ok == False:
         res = -1
     return res

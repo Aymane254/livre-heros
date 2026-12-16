@@ -5,11 +5,11 @@ from OUTILS.football import demander_choix, changer_club
 
 def page26(gameState: dict) -> int:
     res: int = -2
-    choix_possibles: list = ["1", "3"]
+    choix_possibles: list = ["1", "2"]
     grand_club: tuple = ("", "")       
 
     print("=== SAISON", gameState["saison"], "- LE GRAND TOURNANT ===")
-    print("Vous avez", gameState["age"], "ans et", gameState["note_générale"], "de note. Trois chemins s'offrent à vous :")
+    print("Vous avez", gameState["age"], "ans et", gameState["note_générale"], "de note. plusieurs chemins s'offrent à vous :")
     print("1 - Un club saoudien de Riyad : 25 millions d'euros par an")
     print("2 - Rester à", gameState["club"], "et devenir un pilier du club")
     if gameState["note_générale"] >= 80:
@@ -18,7 +18,7 @@ def page26(gameState: dict) -> int:
         grand_club = ("Manchester City", "Angleterre")
     if grand_club[0] != "":
         print("3 -", grand_club[0], "veut faire de vous sa nouvelle recrue")
-        choix_possibles.append("2")
+        choix_possibles.append("3")
     
     choix: str = demander_choix("> ", choix_possibles)
 

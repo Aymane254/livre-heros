@@ -6,10 +6,10 @@ def menu() -> dict:
     ascii_ballon()
     print("=== CRÉATION DU PERSONNAGE ===")
     nom: str = input("Quel est votre nom ? ")
-    while nom == "" :
-        print("Le nom ne peut pas être vide.")
-        nom = input("Quel est votre nom ? ")
-
+    while nom == "" or nom.isdigit():
+            print("Le nom ne peut pas être vide ni être un nombre.")
+            nom = input("Quel est votre nom ? ")
+            
     postes: list = ["gardien", "défenseur", "milieu", "attaquant"]
     print("Quel est votre poste sur le terrain ?")
     for i in range(len(postes)):
